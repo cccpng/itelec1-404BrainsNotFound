@@ -1,0 +1,8 @@
+<nav class="site-nav">
+    <div class="container">
+        <a href="{{ route('home') }}"    class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
+        <a href="{{ route('about') }}"   class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+        <a href="{{ route('catalog') }}" class="{{ request()->routeIs('catalog') ? 'active' : '' }}">Catalog</a>
+        <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact*') ? 'active' : '' }}">Contact Us</a>
+    </div>
+</nav>
