@@ -27,3 +27,32 @@ input.invalid, textarea.invalid { border-color: #b91c1c; }
     .filters button { width: auto; }
 }
 @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* M4 Borrow Request & Status Helpers */
+select.invalid { border-color: #b91c1c; }
+.alert-error { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #fecaca; }
+.alert-info { background: #dbeafe; color: #1e3a8a; padding: 12px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #bfdbfe; }
+.alert-info a { color: #1d4ed8; font-weight: 600; }
+.form-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.items-section { margin: 18px 0; padding-top: 14px; border-top: 1px solid #e5e7eb; }
+.items-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.items-header h3 { margin: 0; font-size: 1.05rem; }
+.item-row { display: grid; gap: 10px; grid-template-columns: 1fr; padding: 12px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 10px; background: #f8fafc; }
+.btn-secondary { background: #475569; color: #fff; width: auto; padding: 8px 14px; }
+.btn-secondary:hover { background: #334155; }
+.btn-danger { background: #dc2626; color: #fff; width: auto; padding: 8px 12px; }
+.btn-danger:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+.table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+.data-table th { background: #f1f5f9; font-size: .9rem; color: #334155; }
+.status-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.status-header h3 { margin: 0; }
+.status-meta { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 16px; }
+.status-meta-item strong { display: block; font-size: .8rem; text-transform: uppercase; color: #64748b; }
+.badge-pending { background: #fef3c7; color: #92400e; }
+@media (min-width: 640px) {
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+    .status-meta { grid-template-columns: repeat(2, 1fr); }
+    .item-row { grid-template-columns: 1fr 120px auto; align-items: end; }
+}
