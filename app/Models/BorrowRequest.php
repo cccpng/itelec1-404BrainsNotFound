@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BorrowRequest extends Model
 {
+    public const STATUSES = ['Pending', 'Ready', 'Completed'];
+
     /**
      * The attributes that are mass assignable.
      *

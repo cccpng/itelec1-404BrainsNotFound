@@ -6,5 +6,6 @@
         <a href="{{ route('borrow.create') }}" class="{{ request()->routeIs('borrow.create', 'borrow.store') ? 'active' : '' }}">Borrow</a>
         <a href="{{ route('borrow.status') }}" class="{{ request()->routeIs('borrow.status') ? 'active' : '' }}">Track Request</a>
         <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact*') ? 'active' : '' }}">Contact Us</a>
+        <a href="{{ route('admin.equipment.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin</a>
     </div>
 </nav>
