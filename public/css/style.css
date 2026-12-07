@@ -56,3 +56,19 @@ select.invalid { border-color: #b91c1c; }
     .status-meta { grid-template-columns: repeat(2, 1fr); }
     .item-row { grid-template-columns: 1fr 120px auto; align-items: end; }
 }
+
+/* M5 Admin */
+.badge-ready { background: #dbeafe; color: #1e40af; }
+.badge-completed { background: #dcfce7; color: #166534; }
+.admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.admin-tabs a { padding: 8px 14px; border-radius: 6px; background: #e2e8f0; color: #0f172a; text-decoration: none; }
+.admin-tabs a.active { background: #2563eb; color: #fff; }
+.btn { display: inline-block; text-decoration: none; padding: 8px 14px; border-radius: 6px; width: auto; }
+.actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.actions form { margin: 0; }
+.actions button, .actions .btn { width: auto; padding: 6px 12px; }
+.inline-form { display: flex; gap: 8px; align-items: center; }
+.inline-form select { width: auto; }
+.inline-form button { width: auto; }
+textarea.invalid { border-color: #b91c1c; }
