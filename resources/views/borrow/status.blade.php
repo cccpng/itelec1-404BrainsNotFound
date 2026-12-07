@@ -29,7 +29,7 @@
         <section class="card">
             <div class="status-header">
                 <h3>Reference: {{ $borrowRequest->reference_no }}</h3>
-                <span class="badge badge-pending">{{ $borrowRequest->status }}</span>
+                <span class="badge badge-{{ strtolower($borrowRequest->status) }}">{{ $borrowRequest->status }}</span>
             </div>
 
             <div class="status-meta">
