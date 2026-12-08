@@ -1,68 +1,118 @@
-Group Name:
+# 404BrainsNotFound: CCS Laboratory Equipment Borrowing System
 
-404 Brains Not Found
+IT ELEC 1 group project. A Laravel 12 web app where students and staff can browse CCS laboratory equipment, submit borrow requests and track them, and where staff can manage the catalog and request statuses.
 
+## Group members
 
+- Athena Claire Lagula (Project Lead and integrator)
+- Paulo Christian Ugbinar (Database and backend developer)
+- Khmyr Clarito (Frontend and Blade developer)
+- Hector Louisse Marcus Mercado (QA and documentation)
 
-Group Members:
+## Features
 
-Athena Claire Lagula (Project lead and integrator)
+- Public pages: Home, About, Catalog (search, category filter, pagination), Contact
+- Borrow request form with several equipment rows and validation
+- Stock is reduced inside a database transaction (row locking, full rollback on failure)
+- Reference numbers like CCS-YYYYMMDD-XXXX and a Track Request page with a status badge
+- Admin area at `/admin`: add, edit, delete and search equipment, and update the status of borrow requests
+- JSON endpoint `GET /api/catalog` (optional `q` and `category` filters)
+- Seeders for 4 categories, 12 equipment items and 2 default accounts
+- Automated tests (PHPUnit)
 
-Paulo Christian Ugbinar (Database and backed developer)
+## Requirements
 
-Khmyr Clarito (Frontend and Blade developer)
-
-Hector Louisse Marcus Mercado (QA and documentation) 
-
-Local Setup Steps M2 (Laravel + MySQL)
-
-Prerequisites
-- PHP >= 8.2
+- PHP 8.2 or newer
 - Composer
-- MySQL / MariaDB (e.g., XAMPP with Apache & MySQL running)
-- Node.js & npm (optional, for frontend asset bundling)
+- MySQL or MariaDB (for example XAMPP)
+- Git
 
-1. Clone the Repository
-git clone https://github.com/cccpng/itelec1-404BrainsNotFound.git
-cd itelec1-404BrainsNotFound
+## Setup
 
+1. Clone the repository and use the final version:
 
-2. Install PHP Dependencies
-composer install
+   ```
+   git clone https://github.com/cccpng/itelec1-404BrainsNotFound.git
+   cd itelec1-404BrainsNotFound
+   git checkout final
+   ```
 
-3. Configure Environment (`.env`)
-Copy `.env.example` to `.env` (never commit `.env` or real passwords):
-cp .env.example .env
-php artisan key:generate
+2. Install the packages:
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+   ```
+   composer install
+   ```
 
-Verify the MySQL settings in `.env` match your local MySQL server (the defaults in `.env.example` are already preconfigured for XAMPP MySQL):
-env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=ccs_equipment
-DB_USERNAME=root
-DB_PASSWORD=
+3. Make your own `.env` file and generate the key. The template already matches a local XAMPP MySQL. Never commit `.env`.
 
+   ```
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-4. Create the MySQL Database
-Start MySQL in XAMPP and create the `ccs_equipment` database via phpMyAdmin or the MySQL CLI:
-sql
-CREATE DATABASE IF NOT EXISTS ccs_equipment CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   On Windows PowerShell use `Copy-Item .env.example .env`.
 
+4. Start MySQL, then create the database:
 
-5. Run Migrations & Seeders
-php artisan migrate:fresh --seed
+   ```sql
+   CREATE DATABASE IF NOT EXISTS ccs_equipment;
+   ```
 
-This creates all tables (`users`, `equipment_categories`, `equipment`, `borrow_requests`, `borrow_request_items`, `contact_messages`, plus Laravel system tables) and seeds 2 default user accounts, 4 equipment categories, and 12 CCS laboratory equipment items.
+5. Create the tables and add the sample data:
 
-6. Run the Application
-php artisan serve
+   ```
+   php artisan migrate:fresh --seed
+   ```
 
-Then open http://127.0.0.1:8000 in your browser.
+6. Run the project:
 
+   ```
+   php artisan serve
+   ```
 
+   - Website: http://127.0.0.1:8000
+   - Admin area: http://127.0.0.1:8000/admin
+   - JSON API: http://127.0.0.1:8000/api/catalog
 
+## Pages
 
+| Method | URL | Purpose |
+| --- | --- | --- |
+| GET | `/` | Home |
+| GET | `/about` | About and team |
+| GET | `/catalog` | Equipment catalog (`q` and `category` filters) |
+| GET, POST | `/contact` | Contact form |
+| GET, POST | `/borrow` | Borrow request form |
+| GET | `/borrow/status/{reference_no?}` | Track a request |
+| GET | `/admin` | Goes to the admin equipment list |
+| GET, POST, PUT, DELETE | `/admin/equipment...` | Add, edit, delete equipment |
+| GET, PATCH | `/admin/requests...` | List requests and update status |
+| GET | `/api/catalog` | Catalog as JSON |
+
+## Tests
+
+```
+php artisan test
+```
+
+If it says "could not find driver", turn on `pdo_sqlite` and `sqlite3` in `php.ini` (XAMPP: `C:\xampp\php\php.ini`).
+
+## Troubleshooting
+
+- Connection refused (`SQLSTATE[HY000] [2002]`): start MySQL in the XAMPP Control Panel.
+- Unknown database (`[1049]`): create `ccs_equipment` first (step 4).
+- `/admin` or `/api/catalog` says Not Found: run `php artisan route:clear`, check `php artisan route:list`, then restart `php artisan serve`.
+- Errors or no styling: press Ctrl+F5 and check `storage/logs/laravel.log`.
+- Sample data got deleted while testing: run `php artisan migrate:fresh --seed` to reset it.
+
+## Known limitations
+
+- No login for `/admin`; anyone with the link can open it.
+- Marking a request Completed does not return stock; fix it by editing the item.
+- Any status can be changed to any other status.
+- Contact messages are only saved in the database.
+- The seeded accounts use a simple password for local testing only.
+
+## Milestone tags
+
+`m1` to `m6` for the milestones and `final` for this version.
