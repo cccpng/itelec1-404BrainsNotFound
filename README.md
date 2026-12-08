@@ -115,4 +115,4 @@ If it says "could not find driver", turn on `pdo_sqlite` and `sqlite3` in `php.i
 
 ## Milestone tags
 
-`m1` to `m6` for the milestones and `final` for this version.
+`m1` to `m5` for the milestones and `final` for this version.
